@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>پنل ادمین</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+        body { background-color: #080808; color: #fff; padding: 30px; min-height: 100vh; position: relative; }
+        body::before { content: ''; position: fixed; width: 600px; height: 600px; background: radial-gradient(circle, rgba(255,102,0,0.1) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: -1; pointer-events: none; }
+        h1 { color: #ff6600; text-align: center; margin-bottom: 30px; text-shadow: 0 0 15px rgba(255,102,0,0.5); }
+        h2 { color: #ff8533; margin-bottom: 20px; border-bottom: 1px solid rgba(255,102,0,0.2); padding-bottom: 10px; }
+        h3 { color: #ccc; margin: 20px 0 10px 0; }
+        
+        input, button, textarea { padding: 12px 15px; margin: 5px 0; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.5); color: #fff; font-family: inherit; transition: 0.3s; width: 100%; max-width: 400px; }
+        input:focus, textarea:focus { outline: none; border-color: #ff6600; box-shadow: 0 0 10px rgba(255,102,0,0.2); }
+        textarea { max-width: 500px; height: 150px; resize: vertical; }
+        
+        button { background: linear-gradient(135deg, #ff6600, #ff3300); cursor: pointer; font-weight: bold; border: none; color: #fff; box-shadow: 0 4px 15px rgba(255,102,0,0.2); width: auto; }
+        button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,102,0,0.4); }
+        
+        .section { background: rgba(20, 20, 20, 0.6); backdrop-filter: blur(10px); padding: 30px; border-radius: 20px; margin: 30px auto; max-width: 800px; border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: rgba(0,0,0,0.3); border-radius: 10px; overflow: hidden; }
+        th, td { border-bottom: 1px solid rgba(255,255,255,0.05); padding: 15px; text-align: right; }
+        th { background: rgba(255,102,0,0.1); color: #ff8533; font-weight: bold; }
+        tr:hover { background: rgba(255,255,255,0.02); }
+        
+        .logout-btn { float: left; color: #ff3300; font-weight: bold; text-decoration: none; padding: 8px 15px; border: 1px solid #ff3300; border-radius: 20px; transition: 0.3s; }
+        .logout-btn:hover { background: #ff3300; color: #fff; }
+        
+        .label-file { display: block; margin: 15px 0 5px 0; color: #ff8533; font-size: 14px; }
+        .del-link { color: #ff3300; font-weight: bold; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    {% if not logged_in %}
+    <div class="section" style="max-width: 400px; margin-top: 100px;">
+        <h1>ورود ادمین</h1>
+        <form method="POST" style="display:flex; flex-direction:column; gap:15px;">
+            <input type="email" name="email" placeholder="ایمیل" required>
+            <input type="password" name="password" placeholder="رمز" required>
+            <button type="submit">ورود</button>
+        </form>
+    </div>
+    {% else %}
+    <div class="section" style="max-width: 900px;">
+        <h1>پنل مدیریت</h1>
+        <a href="/admin/logout" class="logout-btn">خروج</a>
+
+        <h2>افزودن آهنگ</h2>
+        <form action="/admin/add_track" method="POST" enctype="multipart/form-data" style="display:flex; flex-direction:column; gap:10px;">
+            <input type="text" name="title" placeholder="نام آهنگ" required>
+            <input type="text" name="artist" placeholder="خواننده" required>
+            <input type="text" name="genre" placeholder="ژانر">
+            
+            <span class="label-file">فایل صوتی (اجباری):</span>
+            <input type="file" name="audio" accept="audio/*" required>
+            
+            <span class="label-file">عکس کاور (اختیاری):</span>
+            <input type="file" name="cover" accept="image/*">
+            
+            <span class="label-file">موزیک ویدیو (اختیاری):</span>
+            <input type="file" name="video" accept="video/*">
+            
+            <span class="label-file">متن آهنگ (اختیاری):</span>
+            <textarea name="lyrics" placeholder="متن کامل آهنگ را اینجا وارد کنید..."></textarea>
+            
+            <button type="submit" style="margin-top:10px;">افزودن آهنگ</button>
+        </form>
+    </div>
+
+    <div class="section" style="max-width: 900px;">
+        <h2>آهنگ‌ها</h2>
+        <table>
+            <tr><th>نام</th><th>خواننده</th><th>ژانر</th><th>ویدیو</th><th>متن</th><th>حذف</th></tr>
+            {% for t in tracks %}
+            <tr>
+                <td>{{ t.title }}</td>
+                <td>{{ t.artist }}</td>
+                <td>{{ t.genre }}</td>
+                <td>{% if t.video_file %}✅{% else %}❌{% endif %}</td>
+                <td>{% if t.lyrics %}✅{% else %}❌{% endif %}</td>
+                <td><a href="/admin/delete_track/{{ t.id }}" class="del-link">حذف</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="section" style="max-width: 900px;">
+        <h2>افزودن تبلیغ</h2>
+        <form action="/admin/add_ad" method="POST" enctype="multipart/form-data" style="display:flex; flex-direction:column; gap:10px;">
+            <input type="text" name="text" placeholder="متن تبلیغ" required>
+            <input type="text" name="link" placeholder="لینک اسپانسر" required>
+            
+            <span class="label-file">عکس تبلیغ (اختیاری):</span>
+            <input type="file" name="image" accept="image/*">
+            
+            <span class="label-file">ویدیو تبلیغ (اختیاری):</span>
+            <input type="file" name="video" accept="video/*">
+            
+            <button type="submit" style="margin-top:10px;">افزودن تبلیغ</button>
+        </form>
+        
+        <h3>تبلیغات موجود</h3>
+        <table>
+            <tr><th>متن</th><th>لینک</th><th>ویدیو</th><th>حذف</th></tr>
+            {% for a in ads %}
+            <tr>
+                <td>{{ a.text }}</td>
+                <td>{{ a.link }}</td>
+                <td>{% if a.video_file %}✅{% else %}❌{% endif %}</td>
+                <td><a href="/admin/delete_ad/{{ a.id }}" class="del-link">حذف</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endif %}
+</body>
+</html>
