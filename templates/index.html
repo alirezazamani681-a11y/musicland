@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>موزیک لند | دانلود آهنگ</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+        body { background-color: #080808; color: #fff; padding-bottom: 120px; overflow-x: hidden; position: relative; min-height: 100vh; }
+        
+        body::before, body::after { content: ''; position: fixed; border-radius: 50%; filter: blur(100px); z-index: -1; opacity: 0.15; }
+        body::before { width: 400px; height: 400px; background: #ff6600; top: -100px; right: -100px; animation: float 8s ease-in-out infinite; }
+        body::after { width: 300px; height: 300px; background: #ff3300; bottom: -50px; left: -50px; animation: float 10s ease-in-out infinite reverse; }
+        
+        @keyframes float { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-30px, 30px) scale(1.1); } 100% { transform: translate(0, 0) scale(1); } }
+
+        a { text-decoration: none; color: inherit; }
+        
+        .header { background: rgba(20, 20, 20, 0.7); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 102, 0, 0.3); position: sticky; top: 0; z-index: 100; transition: all 0.3s ease; }
+        .logo { color: #ff6600; font-size: 26px; font-weight: 900; letter-spacing: 1px; transition: transform 0.3s ease; display: inline-block; text-shadow: 0 0 10px rgba(255,102,0,0.5); }
+        .logo:hover { transform: scale(1.05) rotate(-3deg); }
+        
+        .search-box { display: flex; gap: 8px; }
+        .search-box input { padding: 10px 15px; width: 250px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.5); color: #fff; transition: 0.3s; }
+        .search-box input:focus { outline: none; border-color: #ff6600; box-shadow: 0 0 15px rgba(255, 102, 0, 0.4); }
+        .search-box button { padding: 10px 20px; background: linear-gradient(135deg, #ff6600, #ff3300); border: none; border-radius: 25px; cursor: pointer; font-weight: bold; color: #fff; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(255,102,0,0.3); }
+        .search-box button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,102,0,0.5); }
+        
+        .genres-bar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding: 25px; background: transparent; }
+        .genre-tag { background: rgba(255,255,255,0.05); padding: 8px 18px; border-radius: 20px; color: #ff8533; border: 1px solid rgba(255,102,0,0.2); transition: all 0.3s ease; font-size: 14px; }
+        .genre-tag:hover { background: #ff6600; color: #fff; transform: translateY(-3px) scale(1.05); box-shadow: 0 5px 15px rgba(255, 102, 0, 0.4); }
+        
+
+        /* Welcome section */
+        .welcome-section {
+            max-width: 800px;
+            margin: 18px auto 24px;
+            padding: 28px 22px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 102, 0, 0.22);
+            border-radius: 18px;
+            background: radial-gradient(ellipse at 50% 0%, rgba(255,102,0,0.13), transparent 65%),
+                        linear-gradient(135deg, rgba(24,24,24,0.88), rgba(12,12,12,0.72));
+            box-shadow: 0 10px 35px rgba(0,0,0,0.22), inset 0 0 25px rgba(255,102,0,0.025);
+            animation: welcomeFade 0.9s ease both;
+        }
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(255,102,0,0.12);
+            filter: blur(65px);
+            top: -125px;
+            left: calc(50% - 90px);
+            pointer-events: none;
+        }
+        .welcome-kicker {
+            color: #ff8533;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 5px;
+            direction: ltr;
+            margin-bottom: 10px;
+            text-shadow: 0 0 14px rgba(255,102,0,0.45);
+        }
+        .welcome-title {
+            color: #fff;
+            font-size: clamp(22px, 4vw, 30px);
+            font-weight: 900;
+            line-height: 1.6;
+            margin-bottom: 7px;
+            text-shadow: 0 0 22px rgba(255,102,0,0.18);
+        }
+        .welcome-title span {
+            color: #ff751a;
+            text-shadow: 0 0 16px rgba(255,102,0,0.35);
+        }
+        .welcome-description {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+        .welcome-equalizer {
+            direction: ltr;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            height: 20px;
+            margin: 16px auto 0;
+        }
+        .welcome-equalizer span {
+            display: block;
+            width: 3px;
+            height: 6px;
+            border-radius: 5px;
+            background: #ff6600;
+            box-shadow: 0 0 9px rgba(255,102,0,0.7);
+            animation: equalize 0.9s ease-in-out infinite alternate;
+        }
+        .welcome-equalizer span:nth-child(2n) { animation-delay: .2s; }
+        .welcome-equalizer span:nth-child(3n) { animation-delay: .4s; }
+        .welcome-equalizer span:nth-child(4n) { animation-delay: .1s; }
+        @keyframes equalize {
+            from { height: 5px; opacity: .55; }
+            to { height: 19px; opacity: 1; }
+        }
+        @keyframes welcomeFade {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 600px) {
+            .welcome-section { margin: 14px 15px 20px; padding: 23px 15px 19px; }
+            .welcome-kicker { font-size: 10px; letter-spacing: 4px; }
+            .welcome-description { font-size: 13px; }
+        }
+
+
+
+        .middle-search-section { max-width: 800px; margin: 22px auto 8px; padding: 0 15px; }
+        .middle-search-form {
+            display: flex; align-items: center; gap: 12px;
+            padding: 9px 10px 9px 16px; border-radius: 16px;
+            background: linear-gradient(135deg, rgba(25,25,25,.96), rgba(13,13,13,.96));
+            border: 1px solid rgba(255,102,0,.38);
+            box-shadow: 0 8px 28px rgba(0,0,0,.28), 0 0 18px rgba(255,102,0,.06);
+            transition: border-color .25s ease, box-shadow .25s ease;
+        }
+        .middle-search-form:focus-within {
+            border-color: #ff6600;
+            box-shadow: 0 0 0 3px rgba(255,102,0,.10), 0 8px 28px rgba(0,0,0,.3);
+        }
+        .middle-search-icon { color: #ff8533; font-size: 27px; line-height: 1; }
+        .middle-search-form input {
+            flex: 1; min-width: 0; padding: 12px 4px;
+            color: #fff; background: transparent; border: 0; outline: 0;
+            font-size: 14px;
+        }
+        .middle-search-form input::placeholder { color: #888; }
+        .middle-search-form button {
+            flex-shrink: 0; border: 0; border-radius: 25px; cursor: pointer;
+            padding: 11px 22px; color: #fff; font-weight: 800;
+            background: linear-gradient(135deg, #ff6600, #ff3300);
+            box-shadow: 0 4px 14px rgba(255,102,0,.25);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .middle-search-form button:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(255,102,0,.4); }
+        @media (max-width: 520px) {
+            .middle-search-form { gap: 7px; padding: 7px; }
+            .middle-search-form input { font-size: 12px; }
+            .middle-search-form button { padding: 10px 14px; font-size: 12px; }
+        }
+
+        .genre-section { max-width: 800px; margin: 8px auto 30px; padding: 0 15px; }
+        .genre-heading { text-align: center; margin: 28px 0 20px; }
+        .genre-eyebrow { color: #ff8533; font-size: 10px; font-weight: 900; letter-spacing: 4px; direction: ltr; display: block; margin-bottom: 7px; }
+        .genre-heading h2 { color: #fff; font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+        .genre-heading h2 span { color: #ff751a; }
+        .genre-heading p { color: #999; font-size: 13px; }
+        .genre-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+        .genre-card { height: 132px; position: relative; overflow: hidden; border-radius: 13px; border: 1px solid rgba(255,102,0,.22); background: #181818; display: flex; align-items: flex-end; padding: 13px; isolation: isolate; transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+        .genre-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .5s ease; }
+        .genre-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(0,0,0,.88), rgba(0,0,0,.04) 80%); }
+        .genre-card strong { color: #fff; font-size: 15px; font-weight: 900; letter-spacing: 1px; text-shadow: 0 2px 8px #000; direction: ltr; }
+        .genre-card:hover { transform: translateY(-5px); border-color: #ff6600; box-shadow: 0 9px 25px rgba(255,102,0,.2); }
+        .genre-card:hover img { transform: scale(1.1); }
+        @media (max-width: 600px) {
+            .genre-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .genre-card { height: 118px; }
+            .genre-heading h2 { font-size: 19px; }
+        }
+
+        .ad-container { max-width: 800px; margin: 0 auto; padding: 0 15px; }
+        .ad-banner-link { display: block; color: inherit; text-decoration: none; }
+        .ad-banner-new {
+            display: flex; flex-direction: row; align-items: stretch;
+            background: #111; border: 1px solid rgba(255,102,0,.5);
+            border-radius: 15px; overflow: hidden; margin: 20px auto;
+            max-width: 800px; height: 150px; position: relative;
+            box-shadow: 0 5px 20px rgba(0,0,0,.5); cursor: pointer;
+            transition: border-color .3s ease, box-shadow .3s ease;
+        }
+        .ad-banner-link:hover .ad-banner-new {
+            border-color: #ff6600; box-shadow: 0 12px 28px rgba(255,102,0,.18);
+        }
+        .ad-media { width: 38%; height: 150px; flex: 0 0 38%; overflow: hidden; background: #151515; }
+        .ad-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .ad-content {
+            width: 62%; height: 150px; min-width: 0; position: relative;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; background: #080808;
+        }
+        .ad-video {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            display: block; object-fit: cover; background: #000;
+            pointer-events: none;
+        }
+        .ad-content::after {
+            content: ""; position: absolute; inset: 0; z-index: 1;
+            background: linear-gradient(90deg, rgba(0,0,0,.78), rgba(0,0,0,.42));
+            pointer-events: none;
+        }
+        .ad-overlay {
+            position: relative; z-index: 2; width: 100%; padding: 10px 20px;
+            display: flex; flex-direction: column; align-items: flex-start;
+            justify-content: center; gap: 9px; pointer-events: none;
+        }
+        .ad-text {
+            color: #fff; font-size: 21px; font-weight: 900; line-height: 1.5;
+            margin: 0; text-shadow: 0 2px 8px #000, 0 0 12px rgba(0,0,0,.8);
+        }
+        .ad-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg,#ff6600,#ff3300); color: #fff;
+            padding: 7px 17px; border-radius: 22px; font-size: 12px;
+            font-weight: bold; box-shadow: 0 3px 12px rgba(255,102,0,.4);
+        }
+        @media (max-width: 600px) {
+            .ad-banner-new { height: 145px; }
+            .ad-media { height: 145px; }
+            .ad-content { height: 145px; }
+            .ad-overlay { padding: 8px 10px; gap: 7px; }
+            .ad-text { font-size: 15px; line-height: 1.4; }
+            .ad-btn { padding: 5px 12px; font-size: 11px; }
+        }
+
+        .search-results-heading { max-width: 800px; margin: 42px auto 24px; padding: 0 15px; text-align: center; }
+        .search-results-heading span { display: block; color: #ff8533; font-size: 10px; font-weight: 900; letter-spacing: 4px; direction: ltr; margin-bottom: 8px; }
+        .search-results-heading h2 { color: #fff; font-size: 21px; font-weight: 800; }
+        .no-search-results { text-align: center; color: #bbb; margin: 75px auto; padding: 35px 20px; max-width: 600px; border: 1px solid rgba(255,102,0,.22); border-radius: 16px; background: rgba(25,25,25,.65); }
+        .no-search-results strong { display: block; color: #ff8533; font-size: 23px; margin-bottom: 8px; }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 0 15px; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .track-card { background: rgba(25, 25, 25, 0.6); backdrop-filter: blur(10px); border-radius: 15px; padding: 15px; margin-bottom: 20px; display: flex; align-items: center; gap: 20px; border: 1px solid rgba(255, 255, 255, 0.05); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); animation: slideUp 0.5s ease forwards; opacity: 0; position: relative; overflow: hidden; }
+        .track-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(45deg, transparent, rgba(255,102,0,0.05), transparent); opacity: 0; transition: 0.5s; z-index: 0; }
+        .track-card:hover::before { opacity: 1; }
+        .track-card:hover { border-color: rgba(255, 102, 0, 0.5); transform: translateY(-8px); box-shadow: 0 15px 35px rgba(255, 102, 0, 0.15); background: rgba(35, 35, 35, 0.8); }
+        
+        .cover-link { flex-shrink: 0; overflow: hidden; border-radius: 10px; z-index: 1; }
+        .track-cover { width: 90px; height: 90px; object-fit: cover; background: #222; display: block; transition: transform 0.5s ease; }
+        .track-card:hover .track-cover { transform: scale(1.1); }
+        
+        .track-info { flex: 1; z-index: 1; }
+        .track-title { color: #ff8533; font-weight: 800; font-size: 18px; margin-bottom: 5px; display: block; transition: color 0.3s; }
+        .track-title:hover { color: #fff; text-shadow: 0 0 10px rgba(255,102,0,0.8); }
+        .track-artist { color: #aaa; font-size: 14px; margin-bottom: 12px; }
+        
+        .action-buttons { display: flex; gap: 10px; }
+        .btn-play { background: linear-gradient(135deg, #ff6600, #ff3300); color: #fff; padding: 8px 20px; border-radius: 30px; border: none; cursor: pointer; font-weight: bold; display: flex; align-items: center; gap: 5px; transition: all 0.3s ease; box-shadow: 0 4px 10px rgba(255,102,0,0.3); }
+        .btn-play:hover { transform: scale(1.05); box-shadow: 0 6px 15px rgba(255,102,0,0.5); }
+        .btn-download { background: rgba(255,255,255,0.1); color: #fff; padding: 8px 20px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; display: flex; align-items: center; gap: 5px; transition: all 0.3s ease; }
+        .btn-download:hover { background: rgba(255,255,255,0.2); transform: scale(1.05); }
+
+        @keyframes slideUpPlayer { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .sticky-player { position: fixed; bottom: 20px; left: 20px; right: 20px; background: rgba(20, 20, 20, 0.85); backdrop-filter: blur(25px); border: 1px solid rgba(255, 102, 0, 0.4); border-radius: 20px; padding: 15px 25px; display: none; align-items: center; justify-content: space-between; z-index: 1000; box-shadow: 0 15px 40px rgba(0,0,0,0.8), 0 0 20px rgba(255,102,0,0.1); animation: slideUpPlayer 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .sticky-player.active { display: flex; }
+        
+        .player-info { display: flex; align-items: center; gap: 15px; width: 25%; min-width: 200px; }
+        .player-cover { width: 55px; height: 55px; border-radius: 12px; object-fit: cover; background: #333; box-shadow: 0 5px 15px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); flex-shrink: 0; }
+        .player-text { display: flex; flex-direction: column; overflow: hidden; }
+        .player-title { color: #ff8533; font-weight: bold; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .player-artist { font-size: 12px; color: #aaa; }
+        
+        .player-main-controls { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 20px; }
+        .player-btn-group { display: flex; align-items: center; gap: 20px; }
+        .play-pause-btn { background: linear-gradient(135deg, #ff6600, #ff3300); border: none; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff; box-shadow: 0 4px 15px rgba(255,102,0,0.4); transition: all 0.3s ease; }
+        .play-pause-btn:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(255,102,0,0.6); }
+        .play-pause-btn svg { width: 22px; height: 22px; fill: currentColor; margin-right: 2px; }
+        
+        .player-progress-wrapper { width: 100%; display: flex; align-items: center; gap: 10px; direction: ltr; }
+        .time-text { font-size: 12px; color: #aaa; font-family: monospace; min-width: 35px; text-align: center; }
+        .progress-bar-container { flex: 1; height: 6px; background: rgba(255,255,255,0.1); border-radius: 10px; cursor: pointer; position: relative; }
+        .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #ff8533, #ff3300); border-radius: 10px; width: 0%; transition: width 0.1s linear; position: relative; }
+        .progress-bar-fill::after { content: ''; position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; background: #fff; border-radius: 50%; box-shadow: 0 0 10px rgba(255,102,0,0.8); opacity: 0; transition: opacity 0.2s; }
+        .progress-bar-container:hover .progress-bar-fill::after { opacity: 1; }
+        
+        .player-extra-controls { display: flex; align-items: center; justify-content: flex-end; gap: 15px; width: 25%; min-width: 100px; }
+        .volume-btn { background: none; border: none; color: #aaa; cursor: pointer; display: flex; align-items: center; transition: color 0.2s; }
+        .volume-btn:hover { color: #ff8533; }
+        .close-player-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #aaa; cursor: pointer; transition: all 0.3s ease; }
+        .close-player-btn:hover { background: #ff3300; color: #fff; border-color: #ff3300; transform: rotate(90deg); }
+        
+        #mainAudio { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <a href="/" class="logo">🎵 موزیک لند</a>
+        <form class="search-box" method="GET">
+            <input type="text" name="q" placeholder="جستجوی آهنگ..." value="{{ query }}">
+            <button type="submit">جستجو</button>
+        </form>
+    </div>
+
+    {% if not query %}
+    <section class="welcome-section">
+        <div class="welcome-kicker">WELCOME TO MUSIC LAND</div>
+        <h1 class="welcome-title">دنیای موسیقی، فقط با <span>یک کلیک!</span></h1>
+        <p class="welcome-description">جدیدترین آهنگ‌ها، بهترین خواننده‌ها و موزیک‌های محبوبت را اینجا پیدا کن.</p>
+        <div class="welcome-equalizer" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+    </section>
+
+    {% if ad %}
+    <div class="ad-container">
+        {% if ad.link %}
+        <a class="ad-banner-link" href="{{ ad.link }}" target="_blank" rel="noopener noreferrer" aria-label="رفتن به لینک اسپانسر">
+        {% else %}
+        <div class="ad-banner-link">
+        {% endif %}
+            <div class="ad-banner-new">
+                <div class="ad-media">
+                    {% if ad.image_file %}
+                        <img src="/static/ads/{{ ad.image_file }}" alt="تصویر تبلیغ">
+                    {% else %}
+                        <div style="width:100%;height:100%;background:#222;display:flex;align-items:center;justify-content:center;color:#777;font-size:32px;">📢</div>
+                    {% endif %}
+                </div>
+                <div class="ad-content">
+                    {% if ad.video_file %}
+                        <video class="ad-video" autoplay loop muted playsinline preload="auto">
+                            <source src="/static/ads/{{ ad.video_file }}" type="video/mp4">
+                        </video>
+                    {% endif %}
+                    <div class="ad-overlay">
+                        <h3 class="ad-text">{{ ad.text }}</h3>
+                        <span class="ad-btn">کلیک کنید ←</span>
+                    </div>
+                </div>
+            </div>
+        {% if ad.link %}
+        </a>
+        {% else %}
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <section class="middle-search-section">
+        <form class="middle-search-form" method="GET" action="/">
+            <span class="middle-search-icon" aria-hidden="true">⌕</span>
+            <input
+                type="search"
+                name="q"
+                placeholder="اسم آهنگ یا خواننده مورد نظرت رو بنویس..."
+                aria-label="جستجوی نام آهنگ یا خواننده"
+                value="{{ query }}"
+            >
+            <button type="submit">جستجو</button>
+        </form>
+    </section>
+
+    <section class="genre-section">
+        <div class="genre-heading">
+            <span class="genre-eyebrow">EXPLORE YOUR SOUND</span>
+            <h2>دسته‌بندی <span>سبک‌های موسیقی</span></h2>
+            <p>سبک مورد علاقه‌ات را انتخاب کن و آهنگ‌هایش را پیدا کن.</p>
+        </div>
+        <div class="genre-gallery">
+            <a class="genre-card" href="/?q=Rap" aria-label="آهنگ‌های رپ">
+                <img loading="lazy" referrerpolicy="no-referrer" src="https://staticg.sportskeeda.com/editor/2022/06/0d5cb-16546887316153-1920.jpg" alt="فضای موسیقی رپ">
+                <span class="genre-shade"></span><strong>RAP</strong>
+            </a>
+            <a class="genre-card" href="/?q=Pop" aria-label="آهنگ‌های پاپ">
+                <img loading="lazy" referrerpolicy="no-referrer" src="https://assets.telegraphindia.com/telegraph/30c32f16-fb01-4ddf-b092-8ee433d36a10.jpg" alt="کنسرت موسیقی پاپ">
+                <span class="genre-shade"></span><strong>POP</strong>
+            </a>
+            <a class="genre-card" href="/?q=Rock" aria-label="آهنگ‌های راک">
+                <img loading="lazy" referrerpolicy="no-referrer" src="https://www.cherokee.de/ge1.jpg" alt="اجرای موسیقی راک">
+                <span class="genre-shade"></span><strong>ROCK</strong>
+            </a>
+            <a class="genre-card" href="/?q=Hip-Hop" aria-label="آهنگ‌های هیپ‌هاپ">
+                <img loading="lazy" referrerpolicy="no-referrer" src="https://images.squarespace-cdn.com/content/v1/55987ed5e4b03cf942de4423/1451697575975-EWXQWLD4G15U93Q64G7I/11229421_10153025183601705_7034760022674271158_o.jpg" alt="خواننده در حال اجرا">
+                <span class="genre-shade"></span><strong>HIP-HOP</strong>
+            </a>
+            <a class="genre-card" href="/?q=Sad" aria-label="آهنگ‌های غمگین">
+                <img loading="lazy" referrerpolicy="no-referrer" src="https://img.magnific.com/premium-photo/rainy-day-melancholy-woman-lost-thought-while-listening-music-by-window_1125559-13566.jpg?q=80&semt=ais_hybrid&w=740" alt="فضای احساسی و غمگین">
+                <span class="genre-shade"></span><strong>SAD</strong>
+            </a>
+            <a class="genre-card" href="/?q=Traditional" aria-label="آهنگ‌های سنتی">
+                <img loading="lazy" referrerpolicy="no-referrer" src="https://iranian-studies.stanford.edu/sites/iranianstudies/files/media/image/mbagheri24.jpg" alt="ساز موسیقی">
+                <span class="genre-shade"></span><strong>TRADITIONAL</strong>
+            </a>
+            <a class="genre-card" href="/?q=Electronic" aria-label="آهنگ‌های الکترونیک">
+                <img loading="lazy" referrerpolicy="no-referrer" src="https://img2.wallspic.com/previews/9/7/1/7/17179/17179-music_artist-dj_mix-entertainment-playlist-electronic_dance_music-x750.jpg" alt="اجرای موسیقی الکترونیک">
+                <span class="genre-shade"></span><strong>ELECTRONIC</strong>
+            </a>
+            <a class="genre-card" href="/?q=R%26B" aria-label="آهنگ‌های آر اند بی">
+                <img loading="lazy" referrerpolicy="no-referrer" src="https://cdn.louhu.com/176429819254009069.png" alt="اجرای موسیقی آر اند بی">
+                <span class="genre-shade"></span><strong>R&amp;B</strong>
+            </a>
+            <a class="genre-card" href="/?q=Jazz" aria-label="آهنگ‌های جز">
+                <img loading="lazy" referrerpolicy="no-referrer" src="https://media.vsstatic.com/image/upload/if_fc_gte_1/g_auto%2Cq_auto%2Cc_fill%2Cw_680%2Ch_680/if_else/g_center%2Cq_auto%2Cc_fill%2Cw_680%2Ch_680/if_end/dpr_auto%2Cf_auto/hero/event/concerts/1560-joshua-redman/joshua-redman-tickets-1.jpg" alt="اجرای موسیقی جز">
+                <span class="genre-shade"></span><strong>JAZZ</strong>
+            </a>
+            <a class="genre-card" href="/?q=Lo-fi" aria-label="آهنگ‌های لو-فای">
+                <img loading="lazy" referrerpolicy="no-referrer" src="https://cdn.louhu.com/176415274234236539.png" alt="فضای آرام موسیقی">
+                <span class="genre-shade"></span><strong>LO-FI</strong>
+            </a>
+        </div>
+    </section>
+
+    {% endif %}
+
+    {% if query %}
+    <div class="search-results-heading">
+        <span>SEARCH RESULTS</span>
+        <h2>نتایج جست‌وجو برای «{{ query }}»</h2>
+    </div>
+    {% endif %}
+
+    <div class="container">
+        {% for track in tracks %}
+        <div class="track-card" style="animation-delay: {{ loop.index0 * 0.1 }}s;">
+            <a href="/track/{{ track.id }}" class="cover-link">
+                {% if track.cover_file %}
+                <img src="/static/covers/{{ track.cover_file }}" class="track-cover" alt="کاور">
+                {% else %}
+                <div class="track-cover" style="display:flex;align-items:center;justify-content:center;color:#555;font-size:30px;">🎵</div>
+                {% endif %}
+            </a>
+            
+            <div class="track-info">
+                <a href="/track/{{ track.id }}" class="track-title">{{ track.title }}</a>
+                <div class="track-artist">خواننده: {{ track.artist }}</div>
+                
+                <div class="action-buttons">
+                    <button class="btn-play" onclick="playTrack('{{ track.title }}', '{{ track.artist }}', '/static/audio/{{ track.audio_file }}', '{{ track.cover_file }}')">
+                        ▶ پخش
+                    </button>
+                    <a href="/static/audio/{{ track.audio_file }}" download class="btn-download">
+                        ⬇ دانلود
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        {% if query %}
+        <div class="no-search-results"><strong>آهنگی یافت نشد!</strong>برای عبارت «{{ query }}» نتیجه‌ای پیدا نکردیم.</div>
+        {% else %}
+        <p style="text-align: center; color: #666; margin-top: 50px;">هنوز آهنگی اضافه نشده است.</p>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    <div class="sticky-player" id="stickyPlayer">
+        <div class="player-info">
+            <img id="playerCover" class="player-cover" src="" alt="کاور">
+            <div class="player-text">
+                <span id="playerTitle" class="player-title"></span>
+                <span id="playerArtist" class="player-artist"></span>
+            </div>
+        </div>
+        
+        <div class="player-main-controls">
+            <div class="player-btn-group">
+                <button class="play-pause-btn" id="stickyPlayBtn" onclick="togglePlay()">
+                    <svg id="stickyPlayIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+            </div>
+            <div class="player-progress-wrapper">
+                <span class="time-text" id="stickyCurrentTime">0:00</span>
+                <div class="progress-bar-container" id="stickyProgressContainer" onclick="seek(event)">
+                    <div class="progress-bar-fill" id="stickyProgressBar"></div>
+                </div>
+                <span class="time-text" id="stickyDuration">0:00</span>
+            </div>
+        </div>
+        
+        <div class="player-extra-controls">
+            <button class="volume-btn" onclick="toggleMute()">
+                <svg id="stickyVolumeIcon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            </button>
+            <button class="close-player-btn" onclick="closePlayer()">✖</button>
+        </div>
+    </div>
+
+    <audio id="mainAudio"></audio>
+
+    <script>
+        const audio = document.getElementById('mainAudio');
+        const player = document.getElementById('stickyPlayer');
+        const playIcon = document.getElementById('stickyPlayIcon');
+        const progressBar = document.getElementById('stickyProgressBar');
+        const progressContainer = document.getElementById('stickyProgressContainer');
+        const currentTimeEl = document.getElementById('stickyCurrentTime');
+        const durationEl = document.getElementById('stickyDuration');
+        const volumeIcon = document.getElementById('stickyVolumeIcon');
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return "0:00";
+            const m = Math.floor(seconds / 60);
+            const s = Math.floor(seconds % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function playTrack(title, artist, audioUrl, coverFile) {
+            document.getElementById('playerTitle').innerText = title;
+            document.getElementById('playerArtist').innerText = artist;
+            
+            if (coverFile) {
+                document.getElementById('playerCover').src = '/static/covers/' + coverFile;
+                document.getElementById('playerCover').style.display = 'block';
+            } else {
+                document.getElementById('playerCover').style.display = 'none';
+            }
+
+            if (audio.src !== audioUrl) {
+                audio.src = audioUrl;
+            }
+            
+            audio.play();
+            playIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+            player.classList.add('active');
+        }
+
+        function togglePlay() {
+            if (audio.paused) {
+                audio.play();
+                playIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+            } else {
+                audio.pause();
+                playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+            }
+        }
+
+        audio.addEventListener('timeupdate', () => {
+            if(audio.duration) {
+                const percent = (audio.currentTime / audio.duration) * 100;
+                progressBar.style.width = percent + '%';
+                currentTimeEl.textContent = formatTime(audio.currentTime);
+            }
+        });
+
+        audio.addEventListener('loadedmetadata', () => {
+            durationEl.textContent = formatTime(audio.duration);
+        });
+
+        function seek(e) {
+            const rect = progressContainer.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const width = rect.width;
+            const duration = audio.duration;
+            if(duration) {
+                audio.currentTime = (clickX / width) * duration;
+            }
+        }
+
+        function toggleMute() {
+            if (audio.volume > 0) {
+                audio.volume = 0;
+                volumeIcon.innerHTML = '<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>';
+            } else {
+                audio.volume = 1;
+                volumeIcon.innerHTML = '<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>';
+            }
+        }
+
+        audio.addEventListener('ended', () => {
+            playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+            progressBar.style.width = '0%';
+            currentTimeEl.textContent = '0:00';
+        });
+
+        function closePlayer() {
+            audio.pause();
+            audio.src = '';
+            player.classList.remove('active');
+        }
+    </script>
+</body>
+</html>
